@@ -819,6 +819,153 @@ footer a { color: var(--orange); text-decoration: none; font-weight: 600; }
   </div>
 </div>
 
+
+<!-- ВЫЕЗД И СРОЧНЫЙ ВЫЗОВ -->
+<div class="calc-section" style="margin-top:0">
+<div class="category">
+  <div class="cat-header open" onclick="toggleCat(this)">
+    <div class="cat-icon">🚗</div>
+    <div class="cat-title">Выезд и срочный вызов</div>
+    <div class="cat-arrow">▼</div>
+  </div>
+  <div class="cat-body open">
+
+    <div class="subcat-label">Зона выезда</div>
+    <div class="service-item">
+      <div class="service-name">Выберите ваш район / село</div>
+      <div class="variants">
+        <div class="variant" onclick="selectVariant(this,'zona-city',0,'Ахалкалаки (город)')">
+          <div class="variant-left"><div class="variant-check">✓</div><div class="variant-desc">🏙️ Ахалкалаки <small>(в черте города)</small></div></div>
+          <div class="variant-price" style="color:var(--green)">Бесплатно</div>
+        </div>
+        <div class="variant" onclick="selectVariant(this,'zona-10',15,'Выезд до 10 км от города')">
+          <div class="variant-left"><div class="variant-check">✓</div><div class="variant-desc">📍 До 10 км <small>(Картиками, Кулалиси, Дилиска, Хоспио, Гогашени)</small></div></div>
+          <div class="variant-price">15 лари</div>
+        </div>
+        <div class="variant" onclick="selectVariant(this,'zona-20',30,'Выезд 10–20 км от города')">
+          <div class="variant-left"><div class="variant-check">✓</div><div class="variant-desc">📍 10–20 км <small>(Баралети, Мурджахети, Котелиа, Апния, Оками, Азмана)</small></div></div>
+          <div class="variant-price">30 лари</div>
+        </div>
+        <div class="variant" onclick="selectVariant(this,'zona-30',45,'Выезд 20–30 км от города')">
+          <div class="variant-left"><div class="variant-check">✓</div><div class="variant-desc">📍 20–30 км <small>(Хулгумо, Чунчха, Птена, Бавра, Гогашени дальние)</small></div></div>
+          <div class="variant-price">45 лари</div>
+        </div>
+        <div class="variant" onclick="selectVariant(this,'zona-40',60,'Выезд 30–40 км от города')">
+          <div class="variant-left"><div class="variant-check">✓</div><div class="variant-desc">📍 30–40 км <small>(дальние сёла муниципалитета)</small></div></div>
+          <div class="variant-price">60 лари</div>
+        </div>
+      </div>
+      <div class="qty-row" id="qty-zona-10" style="display:none!important"></div>
+      <div class="qty-row" id="qty-zona-20" style="display:none!important"></div>
+      <div class="qty-row" id="qty-zona-30" style="display:none!important"></div>
+      <div class="qty-row" id="qty-zona-40" style="display:none!important"></div>
+      <div class="qty-row" id="qty-zona-city" style="display:none!important"></div>
+    </div>
+
+    <div class="subcat-label">Срочность выезда</div>
+    <div class="service-item">
+      <div class="service-name">Когда нужен мастер?</div>
+      <div class="variants">
+        <div class="variant" onclick="selectVariant(this,'speed-normal',0,'Обычный выезд (по записи)')">
+          <div class="variant-left"><div class="variant-check">✓</div><div class="variant-desc">📅 По записи <small>(в удобное время)</small></div></div>
+          <div class="variant-price" style="color:var(--green)">Бесплатно</div>
+        </div>
+        <div class="variant" onclick="selectVariant(this,'speed-today',20,'Срочный выезд сегодня (доплата)')">
+          <div class="variant-left"><div class="variant-check">✓</div><div class="variant-desc">⚡ Сегодня <small>(выезд в течение нескольких часов)</small></div></div>
+          <div class="variant-price">+20 лари</div>
+        </div>
+        <div class="variant" onclick="selectVariant(this,'speed-urgent',35,'Срочный выезд в течение 1 часа (доплата)')">
+          <div class="variant-left"><div class="variant-check">✓</div><div class="variant-desc">🔥 В течение 1 часа <small>(экстренный вызов)</small></div></div>
+          <div class="variant-price">+35 лари</div>
+        </div>
+      </div>
+      <div class="qty-row" id="qty-speed-normal" style="display:none!important"></div>
+      <div class="qty-row" id="qty-speed-today" style="display:none!important"></div>
+      <div class="qty-row" id="qty-speed-urgent" style="display:none!important"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ФОРМА ЗАКАЗА -->
+<div class="category" style="margin-top:16px">
+  <div class="cat-header open" onclick="toggleCat(this)">
+    <div class="cat-icon">📋</div>
+    <div class="cat-title">Ваши данные для заказа</div>
+    <div class="cat-arrow">▼</div>
+  </div>
+  <div class="cat-body open">
+    <div class="service-item">
+      <div style="display:flex; flex-direction:column; gap:12px; padding:4px 0;">
+
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--navy); display:block; margin-bottom:6px;">👤 Ваше имя *</label>
+          <input type="text" id="clientName" placeholder="Введите имя"
+            style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; outline:none;"
+            onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--navy); display:block; margin-bottom:6px;">📞 Номер телефона *</label>
+          <input type="tel" id="clientPhone" placeholder="+995 5XX XXX XXX"
+            style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; outline:none;"
+            onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--navy); display:block; margin-bottom:6px;">📍 Адрес / Село / Улица *</label>
+          <input type="text" id="clientAddress" placeholder="Например: с. Баралети, ул. Центральная 5"
+            style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; outline:none;"
+            onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--navy); display:block; margin-bottom:6px;">💬 Комментарий <span style="font-weight:400; color:var(--muted)">(необязательно)</span></label>
+          <textarea id="clientComment" placeholder="Опишите проблему подробнее..."
+            style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; outline:none; resize:vertical; min-height:70px;"
+            onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        </div>
+
+        <div id="formError" style="display:none; color:#E53E3E; font-size:12px; font-weight:600; padding:8px 12px; background:#FFF5F5; border-radius:6px; border:1px solid #FED7D7;">
+          ⚠️ Пожалуйста, заполните имя, телефон и адрес
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ИТОГОВАЯ КНОПКА -->
+<div style="background:white; border-radius:12px; padding:20px; margin-top:16px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <div>
+      <div style="font-size:12px; color:var(--muted);">Итого за работы:</div>
+      <div style="font-size:28px; font-weight:900; color:var(--navy);">
+        <span id="finalTotal">0</span> <span style="color:var(--orange)">лари</span>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:2px;">+ материалы по себестоимости</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:11px; color:var(--muted);">Гарантия</div>
+      <div style="font-size:14px; font-weight:800; color:var(--green);">✅ 30 дней</div>
+    </div>
+  </div>
+
+  <button onclick="submitOrder()" style="width:100%; background:var(--orange); color:white; border:none; padding:16px; border-radius:10px; font-size:16px; font-weight:800; cursor:pointer; margin-bottom:10px;">
+    💬 Отправить заказ в WhatsApp
+  </button>
+  <a href="tel:+995579145634" style="display:block; width:100%; background:var(--navy); color:white; text-align:center; padding:14px; border-radius:10px; font-size:15px; font-weight:700; text-decoration:none;">
+    📞 Позвонить напрямую
+  </a>
+  <div style="font-size:11px; color:var(--muted); text-align:center; margin-top:10px; line-height:1.5;">
+    Мастер перезвонит для подтверждения. Цены только за работу — материалы отдельно.
+  </div>
+</div>
+
+</div>
+
+
+
 <footer>
   <p>
     <strong style="color:white">USTA — Служба мелкого ремонта</strong><br>
@@ -830,7 +977,60 @@ footer a { color: var(--orange); text-decoration: none; font-weight: 600; }
   </p>
 </footer>
 
+
 <script>
+
+function submitOrder() {
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const address = document.getElementById('clientAddress').value.trim();
+  const comment = document.getElementById('clientComment').value.trim();
+  const errEl = document.getElementById('formError');
+
+  if (!name || !phone || !address) {
+    errEl.style.display = 'block';
+    document.getElementById('clientName').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const keys = Object.keys(cart);
+  if (!keys.length) {
+    alert('Выберите хотя бы одну услугу');
+    return;
+  }
+
+  const total = keys.reduce((s,k) => s + cart[k].price * cart[k].qty, 0);
+
+  let msg = '🔧 *ЗАКАЗ USTA*
+
+';
+  msg += '👤 Имя: ' + name + '\n';
+  msg += '📞 Телефон: ' + phone + '\n';
+  msg += '📍 Адрес: ' + address + '\n';
+  if (comment) msg += '💬 Комментарий: ' + comment + '\n';
+  msg += '
+*Выбранные работы:*
+';
+
+  keys.forEach(k => {
+    const item = cart[k];
+    if (item.price === 0) {
+      msg += '• ' + item.name + '\n';
+    } else {
+      msg += '• ' + item.name + (item.qty > 1 ? ' × ' + item.qty : '') + ' — ' + (item.price * item.qty) + ' лари\n';
+    }
+  });
+
+  msg += '\n💰 *Итого (работа): ' + total + ' лари*';
+  msg += '
+
+_Материалы оплачиваются отдельно_';
+
+  window.open('https://wa.me/995579145634?text=' + encodeURIComponent(msg), '_blank');
+}
+
+
 // State
 const cart = {}; // id -> {name, price, qty}
 
@@ -883,8 +1083,10 @@ function updateCart() {
   const count = keys.reduce((s, k) => s + cart[k].qty, 0);
 
   document.getElementById('cartTotal').textContent = total;
+  const ft = document.getElementById('finalTotal');
+  if (ft) ft.textContent = total;
   document.getElementById('cartCount').textContent =
-    count > 0 ? `Выбрано работ: ${count} шт.` : 'Выберите работы ниже';
+    count > 0 ? 'Выбрано работ: ' + count + ' шт.' : 'Выберите работы ниже';
 
   const btnOrder = document.getElementById('btnOrder');
   const btnClear = document.getElementById('btnClear');
@@ -913,10 +1115,7 @@ function showOrder() {
   let html = '';
   keys.forEach(k => {
     const item = cart[k];
-    html += `<div class="order-item">
-      <div class="order-item-name">${item.name}${item.qty > 1 ? ' × ' + item.qty : ''}</div>
-      <div class="order-item-price">${item.price * item.qty} лари</div>
-    </div>`;
+    html += '<div class="order-item"><div class="order-item-name">' + item.name + (item.qty > 1 ? ' × ' + item.qty : '') + '</div><div class="order-item-price">' + (item.price * item.qty) + ' лари</div></div>';
   });
   document.getElementById('orderList').innerHTML = html;
   document.getElementById('orderTotalModal').textContent = total + ' лари';
@@ -925,9 +1124,9 @@ function showOrder() {
   let msg = 'Здравствуйте! Хочу заказать работы USTA:\n';
   keys.forEach(k => {
     const item = cart[k];
-    msg += `• ${item.name}${item.qty > 1 ? ' × ' + item.qty : ''} — ${item.price * item.qty} лари\n`;
+    msg += '• ' + item.name + (item.qty > 1 ? ' × ' + item.qty : '') + ' — ' + (item.price * item.qty) + ' лари\n';
   });
-  msg += `\nИтого (работа): ${total} лари`;
+  msg += '\nИтого (работа): ' + total + ' лари';
   document.getElementById('waLink').href = 'https://wa.me/995579145634?text=' + encodeURIComponent(msg);
 
   document.getElementById('modalOverlay').classList.add('show');
@@ -936,6 +1135,53 @@ function showOrder() {
 function hideOrder() {
   document.getElementById('modalOverlay').classList.remove('show');
 }
+
+function submitOrder() {
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const address = document.getElementById('clientAddress').value.trim();
+  const comment = document.getElementById('clientComment').value.trim();
+  const errEl = document.getElementById('formError');
+
+  if (!name || !phone || !address) {
+    errEl.style.display = 'block';
+    document.getElementById('clientName').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const keys = Object.keys(cart);
+  if (!keys.length) {
+    alert('Выберите хотя бы одну услугу');
+    return;
+  }
+
+  const total = keys.reduce((s,k) => s + cart[k].price * cart[k].qty, 0);
+
+  let msg = '🔧 *ЗАКАЗ USTA*\n\n';
+  msg += '👤 Имя: ' + name + '\n';
+  msg += '📞 Телефон: ' + phone + '\n';
+  msg += '📍 Адрес: ' + address + '\n';
+  if (comment) msg += '💬 Комментарий: ' + comment + '\n';
+  msg += '\n*Выбранные работы:*\n';
+
+  keys.forEach(function(k) {
+    var item = cart[k];
+    if (item.price === 0) {
+      msg += '• ' + item.name + '\n';
+    } else {
+      msg += '• ' + item.name + (item.qty > 1 ? ' × ' + item.qty : '') + ' — ' + (item.price * item.qty) + ' лари\n';
+    }
+  });
+
+  msg += '\n💰 *Итого (работа): ' + total + ' лари*';
+  msg += '\n\n_Материалы оплачиваются отдельно_';
+
+  window.open('https://wa.me/995579145634?text=' + encodeURIComponent(msg), '_blank');
+}
+
 </script>
 </body>
 </html>
+
+
