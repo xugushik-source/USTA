@@ -640,6 +640,27 @@ function sendWA() {
   msg += '\n\ud83d\udcb0 *\u0418\u0442\u043e\u0433\u043e: ' + total + ' \u043b\u0430\u0440\u0438*';
   msg += '\n\n_\u041c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b \u043e\u043f\u043b\u0430\u0447\u0438\u0432\u0430\u044e\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e_';
 
+  // Отправляем заказ в Telegram-бота параллельно с WhatsApp
+  var servicesText = '';
+  for (var i = 0; i < keys.length; i++) {
+    var item = cart[keys[i]];
+    servicesText += item.name + (item.qty > 1 ? ' x' + item.qty : '') + ' - ' + (item.price * item.qty) + ' лари\n';
+  }
+  try {
+    fetch('https://pleasing-vibrancy-production-78be.up.railway.app/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        phone: phone,
+        address: addr,
+        services: servicesText,
+        total: total,
+        comment: comment
+      })
+    }).catch(function(e) { console.log('Бот недоступен, заказ всё равно ушёл в WhatsApp'); });
+  } catch (e) {}
+
   window.open('https://wa.me/995579145634?text=' + encodeURIComponent(msg), '_blank');
 }
 
